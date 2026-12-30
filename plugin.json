@@ -1,0 +1,51 @@
+{
+  "Id": "515949df-faac-46b0-95e7-e77f8d804e43",
+  "Name": "Automatio",
+  "Description": "Give an AI agent a task, search the web and read a page. Results show in Wox.",
+  "Author": "Automatio",
+  "Version": "1.0.0",
+  "MinWoxVersion": "2.5.3",
+  "Runtime": "NODEJS",
+  "Website": "https://github.com/automatio-co/automatio-wox",
+  "Entry": "index.js",
+  "Icon": "relative:images/app.svg",
+  "TriggerKeywords": [
+    "aut"
+  ],
+  "SupportedOS": [
+    "Windows",
+    "Darwin",
+    "Linux"
+  ],
+  "SettingDefinitions": [
+    {
+      "Type": "password",
+      "Value": {
+        "Key": "api_key",
+        "Label": "API key",
+        "Tooltip": "Make one at automatio.ai/integrations?tab=api-keys. Tick Agent runs for tasks, and Data tools for search and pages.",
+        "DefaultValue": "",
+        "Validators": [
+          {
+            "Type": "not_empty",
+            "Value": {}
+          }
+        ],
+        "Style": {
+          "Width": 400
+        }
+      },
+      "IsPlatformSpecific": false
+    }
+  ],
+  "QueryRequirements": {
+    "AnyQuery": [
+      {
+        "SettingKey": "api_key",
+        "Message": "Make a key at automatio.ai/integrations?tab=api-keys"
+      }
+    ],
+    "QueryWithoutCommand": [],
+    "QueryWithCommand": {}
+  }
+}

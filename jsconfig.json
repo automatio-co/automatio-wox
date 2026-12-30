@@ -1,0 +1,1 @@
+{ "compilerOptions": { "checkJs": true, "noEmit": true, "strict": true, "target": "ES2023", "module": "preserve", "moduleResolution": "bundler", "skipLibCheck": true, "types": ["node"] }, "files": ["index.js"] }

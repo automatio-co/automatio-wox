@@ -1,0 +1,15 @@
+{
+  "name": "automatio-wox",
+  "version": "1.0.0",
+  "description": "The Automatio plugin for Wox.",
+  "author": "Automatio",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "tsc -p jsconfig.json",
+    "test": "node --test test/plugin.test.js",
+    "package": "rm -f automatio.wox && zip -qr automatio.wox plugin.json index.js images/app.svg README.md LICENSE"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "@wox-launcher/wox-plugin": "latest", "typescript": "^5.9.3" }
+}
