@@ -4,7 +4,7 @@
 
 ![The newest tasks and a result in Wox](docs/tasks.png)
 
-中文：插件界面支持简体中文，说明见下方。
+中文：插件界面支持简体中文，说明见下方。欢迎在 issue 中指正译文。
 
 ## Use
 
