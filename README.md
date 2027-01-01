@@ -4,6 +4,8 @@
 
 ![The newest tasks and a result in Wox](docs/tasks.png)
 
+中文：插件界面支持简体中文，说明见下方。
+
 ## Use
 
 | Type | Then |
@@ -34,3 +36,23 @@ Tasks, searches and page reading use credits. When the free ones are used up, pa
 ## Help
 
 Write to [support@automatio.ai](mailto:support@automatio.ai) or open an issue here. The API is described at [automatio.ai/api-docs](https://automatio.ai/api-docs). Tests: `npm test`. On every push, GitHub Actions also opens the plugin in the real Wox. MIT license.
+
+## 中文
+
+[Automatio](https://automatio.ai) 是一个用于自动化、编程和研究的 AI 智能体。这个插件让你从 Wox 给它布置任务，并在 Wox 中查看结果。界面会跟随 Wox 的语言。
+
+| 输入 | 结果 |
+| --- | --- |
+| `aut 比较三款升降桌的价格` | 按回车发起任务。智能体在云端工作，可以关闭 Wox。 |
+| `aut` | 列出最近的任务。已完成的任务会在旁边显示结果，按回车复制。 |
+| `aut` 加几个词，选择**搜索网页** | 列出搜索结果，按回车打开网页。 |
+| `aut example.com/article` | 把网页正文复制为 Markdown。 |
+
+**设置**
+
+1. 在 Wox 中输入 `wpm install Automatio`。
+2. 在 [automatio.ai](https://automatio.ai) 注册。注册免费，赠送 1,000 积分，无需绑定银行卡。
+3. 打开 [Integrations, API Keys](https://automatio.ai/integrations?tab=api-keys)，点击 **Generate Key**。执行任务请勾选 **Agent runs**，搜索和读取网页请勾选 **Data tools**。**Max credits per job** 可以限制单个任务的花费。
+4. 在 Wox 中输入 `aut` 并粘贴密钥。
+
+任务、搜索和读取网页会消耗积分。免费积分用完后，付费方案每月 18 美元起（[价格](https://automatio.ai/pricing)）。插件只连接 `https://automatio.ai`。结果由 AI 生成，可能有误，请核对后再使用。

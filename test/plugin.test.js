@@ -8,6 +8,7 @@ let webAddress;
 let seen = [];
 let answers = {};
 let log;
+let language = 'en';
 let plugin;
 const ctx = {};
 
@@ -34,6 +35,7 @@ beforeEach(async () => {
 	plugin = new Automatio();
 	await plugin.init(ctx, {
 		API: {
+			GetTranslation: async (_, key) => (key === 'i18n:language' ? language : key),
 			GetSetting: async () => ' test-key ',
 			ShowToastMsg: async (_, { Title, Message }) => log.said.push([Title, Message]),
 			Copy: async (_, { text }) => log.copied.push(text),
@@ -104,4 +106,27 @@ test('a refusal says what to do', async () => {
 test('web addresses', () => {
 	assert.equal(webAddress('example.com/a'), 'https://example.com/a');
 	for (const typed of ['two words', 'word', 'file:///etc/passwd', '3.5', '']) assert.equal(webAddress(typed), undefined, typed);
+});
+
+test('the texts follow the language of Wox', async () => {
+	try {
+		language = 'zh';
+		const { Results } = await ask('compare $& {0}');
+		assert.deepEqual(Results.map(({ Title }) => Title), ['执行任务：compare $& {0}', '搜索网页：compare $& {0}']);
+		assert.ok(Results.every(({ Actions }) => Actions[0].PreventHideAfterAction));
+		answers['/api/v1/agent'] = [402, { error: 'No credits left' }];
+		await press(Results[0]);
+		assert.deepEqual(log.said, [['Automatio 未能完成此操作', 'No credits left']]);
+		answers['/api/v1/agent/jobs'] = [200, { jobs: [{ jobId: 'j1', title: '', status: 'running' }] }];
+		const [task] = (await ask('')).Results;
+		assert.deepEqual([task.Title, task.SubTitle, task.Actions[0].Name], ['未命名任务', '进行中', '在 Automatio 中打开']);
+	} finally {
+		language = 'en';
+	}
+	assert.equal((await ask('tea')).Results[0].Title, 'Run task: tea');
+});
+
+test('both languages of plugin.json hold the same texts', () => {
+	const { I18n } = require('../plugin.json');
+	assert.deepEqual(Object.keys(I18n.zh_CN), Object.keys(I18n.en_US));
 });
